@@ -12,7 +12,7 @@ import {
 export function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [activePage, setActivePage] =
-    useState<WorkspacePage>("institutions");
+    useState<WorkspacePage>("snapshot-update");
   const [workspace, setWorkspace] = useState<WorkspaceFiles | null>(null);
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 

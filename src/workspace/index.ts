@@ -1,12 +1,18 @@
 export {
   addAccount,
+  addAccountConnection,
+  addAccountType,
   addInstitution,
   addParticipant,
   createWorkspace,
   removeAccount,
+  removeAccountConnection,
+  removeAccountType,
   removeInstitution,
   removeParticipant,
   updateAccount,
+  updateAccountConnection,
+  updateAccountType,
   updateInstitution,
   updateParticipant,
 } from "./domain/index.js";

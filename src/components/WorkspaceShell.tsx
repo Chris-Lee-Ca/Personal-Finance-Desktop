@@ -10,6 +10,7 @@ import { AccountManagement } from "./workspace/AccountManagement.js";
 import { InstitutionManagement } from "./workspace/InstitutionManagement.js";
 import { SettingsPage } from "./SettingsPage.js";
 import { SetupCard } from "./Layout.js";
+import { SnapshotUpdatePage } from "./snapshot/index.js";
 
 /** Describes the workspace shell state and navigation callbacks. */
 interface WorkspaceShellProps {
@@ -66,7 +67,9 @@ export function WorkspaceShell({
         </Stack>
       </Paper>
       <Box component="main" sx={{ bgcolor: "grey.100", flex: 1, p: 4 }}>
-        {activePage === "institutions" || activePage === "accounts" ? (
+        {activePage === "snapshot-update" ? (
+          <SnapshotUpdatePage workspace={workspace} onChange={onChange} />
+        ) : activePage === "institutions" || activePage === "accounts" ? (
           <SetupCard sx={{ maxWidth: 720 }}>
             {activePage === "institutions" ? (
               <InstitutionManagement

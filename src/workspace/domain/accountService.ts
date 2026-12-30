@@ -4,21 +4,16 @@ import type {
   WorkspaceFiles,
 } from "../../types/workspace.js";
 
-/** Validates the account input shared by create and update operations. */
+/** Validates the investment details shared by account create and update. */
 function validateAccountInput(
   files: WorkspaceFiles,
   input: CreateAccountInput,
   accountId?: string,
 ): CreateAccountInput {
-  const name = input.name.trim();
   const currency = input.currency.trim().toUpperCase();
 
-  if (!files.institutions.some((institution) => institution.id === input.institutionId)) {
-    throw new Error("Select an existing institution before adding an account.");
-  }
-
-  if (!name) {
-    throw new Error("Account name is required.");
+  if (!files.accountTypes.some((accountType) => accountType.id === input.accountTypeId)) {
+    throw new Error("Select an existing account type.");
   }
 
   if (!/^[A-Z]{3}$/.test(currency)) {
@@ -32,7 +27,7 @@ function validateAccountInput(
   const participantIds = new Set(
     files.participants.map((participant) => participant.id),
   );
-  if (input.participantIds.some((participantId) => !participantIds.has(participantId))) {
+  if (input.participantIds.some((id) => !participantIds.has(id))) {
     throw new Error("Every account owner must be a household member.");
   }
 
@@ -40,21 +35,18 @@ function validateAccountInput(
     files.accounts.some(
       (account) =>
         account.id !== accountId &&
-        account.institutionId === input.institutionId &&
-        account.name.toLocaleLowerCase() === name.toLocaleLowerCase(),
+        account.accountTypeId === input.accountTypeId &&
+        account.investmentType === input.investmentType &&
+        account.currency === currency,
     )
   ) {
-    throw new Error(`An account named "${name}" already exists here.`);
+    throw new Error("This account already exists under the account type.");
   }
 
-  return {
-    ...input,
-    name,
-    currency,
-  };
+  return { ...input, currency };
 }
 
-/** Adds an account under an existing institution with even initial ownership. */
+/** Adds an investment account under an existing account type. */
 export function addAccount(
   files: WorkspaceFiles,
   input: CreateAccountInput,
@@ -65,9 +57,8 @@ export function addAccount(
   const ownershipPercentage = 100 / validInput.participantIds.length;
   const account: Account = {
     id: accountId,
-    institutionId: validInput.institutionId,
-    name: validInput.name,
-    type: validInput.type,
+    accountTypeId: validInput.accountTypeId,
+    investmentType: validInput.investmentType,
     currency: validInput.currency,
     owners: validInput.participantIds.map((participantId) => ({
       participantId,
@@ -82,47 +73,48 @@ export function addAccount(
   };
 }
 
-/** Updates an account while keeping its ID stable for reports and snapshots. */
+/** Updates an investment account while preserving its ID. */
 export function updateAccount(
   files: WorkspaceFiles,
   accountId: string,
   input: CreateAccountInput,
 ): WorkspaceFiles {
-  const account = files.accounts.find((candidate) => candidate.id === accountId);
-  if (!account) {
+  if (!files.accounts.some((account) => account.id === accountId)) {
     throw new Error("Account was not found.");
   }
 
   const validInput = validateAccountInput(files, input, accountId);
   const ownershipPercentage = 100 / validInput.participantIds.length;
-
   return {
     ...files,
-    accounts: files.accounts.map((candidate) =>
-      candidate.id === accountId
+    accounts: files.accounts.map((account) =>
+      account.id === accountId
         ? {
-            ...candidate,
-            institutionId: validInput.institutionId,
-            name: validInput.name,
-            type: validInput.type,
+            ...account,
+            accountTypeId: validInput.accountTypeId,
+            investmentType: validInput.investmentType,
             currency: validInput.currency,
             owners: validInput.participantIds.map((participantId) => ({
               participantId,
               ownershipPercentage,
             })),
           }
-        : candidate,
+        : account,
     ),
   };
 }
 
-/** Removes an account from its institution. */
+/** Removes an account only when no institution connection uses it. */
 export function removeAccount(
   files: WorkspaceFiles,
   accountId: string,
 ): WorkspaceFiles {
   if (!files.accounts.some((account) => account.id === accountId)) {
     throw new Error("Account was not found.");
+  }
+
+  if (files.accountConnections.some((connection) => connection.accountId === accountId)) {
+    throw new Error("Remove this account's institution connections first.");
   }
 
   return {

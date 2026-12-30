@@ -1,4 +1,4 @@
-# Personal Finance Desktop
+# Personal Finance Desktop (Under Development)
 
 A local macOS desktop application for managing household institutions,
 accounts, savings, investments, and historical financial snapshots.
@@ -38,7 +38,9 @@ Household.pfinance/
 ├── workspace.json
 ├── participants.json
 ├── institutions.json
+├── account-types.json
 ├── accounts.json
+├── account-connections.json
 ├── securities.json
 ├── holdings.json
 ├── policies.json

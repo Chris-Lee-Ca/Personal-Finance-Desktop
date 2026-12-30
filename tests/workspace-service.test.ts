@@ -1,12 +1,39 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  getInvestmentFields,
+  getSnapshotTableColumns,
+} from "../src/components/snapshot/snapshotView.ts";
+import {
   addAccount,
+  addAccountConnection,
+  addAccountType,
   addInstitution,
   addParticipant,
   createWorkspace,
   removeParticipant,
 } from "../src/workspace/index.ts";
+
+test("uses account columns for participant tables and participant columns for account-type tables", () => {
+  const participantColumns = getSnapshotTableColumns("participant");
+  const accountTypeColumns = getSnapshotTableColumns("accountType");
+
+  assert.ok(participantColumns.includes("account"));
+  assert.ok(!participantColumns.includes("participant"));
+  assert.ok(accountTypeColumns.includes("participant"));
+  assert.ok(!accountTypeColumns.includes("account"));
+});
+
+test("uses investment-specific fields for snapshot tables", () => {
+  assert.deepEqual(getInvestmentFields("Cash"), ["amount", "currency", "notes"]);
+  assert.deepEqual(getInvestmentFields("Stock"), [
+    "security",
+    "units",
+    "price",
+    "currency",
+    "notes",
+  ]);
+});
 
 test("creates a normalized Personal/Household workspace", () => {
   const workspace = createWorkspace({
@@ -80,7 +107,7 @@ test("rejects a duplicate participant name without regard to case", () => {
   );
 });
 
-test("requires an institution before creating an account", () => {
+test("creates an account type and connects it to an institution", () => {
   const workspace = createWorkspace({
     name: "Lee Household",
     baseCurrency: "CAD",
@@ -92,24 +119,37 @@ test("requires an institution before creating an account", () => {
   );
   const withInstitution = addInstitution(
     withParticipant,
-    { name: "Example Bank", type: "bank" },
+    { name: "Example Bank", type: "Bank" },
     "institution-1",
   );
-  const withAccount = addAccount(
+  const withAccountType = addAccountType(
     withInstitution,
     {
-      institutionId: "institution-1",
-      name: "Savings",
-      type: "savings",
+      name: "Retirement savings",
+      accountType: "RRSP",
+    },
+    "account-type-1",
+  );
+  const withAccount = addAccount(
+    withAccountType,
+    {
+      accountTypeId: "account-type-1",
+      investmentType: "Cash",
       currency: "CAD",
       participantIds: ["participant-2"],
     },
     "account-1",
   );
+  const withConnection = addAccountConnection(
+    withAccount,
+    { accountId: "account-1", institutionId: "institution-1" },
+    "connection-1",
+  );
 
-  assert.equal(withAccount.institutions[0]?.name, "Example Bank");
-  assert.equal(withAccount.accounts[0]?.institutionId, "institution-1");
-  assert.equal(withAccount.accounts[0]?.owners[0]?.ownershipPercentage, 100);
+  assert.equal(withConnection.institutions[0]?.name, "Example Bank");
+  assert.equal(withConnection.accounts[0]?.investmentType, "Cash");
+  assert.equal(withConnection.accountConnections[0]?.institutionId, "institution-1");
+  assert.equal(withConnection.accounts[0]?.owners[0]?.ownershipPercentage, 100);
 });
 
 test("does not remove a participant who owns an account", () => {
@@ -120,15 +160,22 @@ test("does not remove a participant who owns an account", () => {
   const withParticipant = addParticipant(workspace, "Chris Lee", "participant-1");
   const withInstitution = addInstitution(
     withParticipant,
-    { name: "Example Bank", type: "bank" },
+    { name: "Example Bank", type: "Bank" },
     "institution-1",
   );
-  const withAccount = addAccount(
-    withInstitution,
+  const withAccountType = addAccountType(
+    withParticipant,
     {
-      institutionId: "institution-1",
-      name: "Savings",
-      type: "savings",
+      name: "Retirement savings",
+      accountType: "RRSP",
+    },
+    "account-type-1",
+  );
+  const withAccount = addAccount(
+    withAccountType,
+    {
+      accountTypeId: "account-type-1",
+      investmentType: "Cash",
       currency: "CAD",
       participantIds: ["participant-1"],
     },
@@ -148,14 +195,14 @@ test("rejects duplicate institution names", () => {
   });
   const withInstitution = addInstitution(workspace, {
     name: "Example Bank",
-    type: "bank",
+    type: "Bank",
   });
 
   assert.throws(
     () =>
       addInstitution(withInstitution, {
         name: " example bank ",
-        type: "bank",
+        type: "Bank",
       }),
     /already exists/,
   );

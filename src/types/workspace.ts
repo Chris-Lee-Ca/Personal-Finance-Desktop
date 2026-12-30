@@ -1,3 +1,5 @@
+import type { SavedSnapshot } from "./snapshot.js";
+
 /** Identifies the kind of workspace the application supports. */
 export type WorkspaceProfile = "personal-household";
 
@@ -27,11 +29,11 @@ export interface Participant {
 
 /** Identifies the kind of financial institution. */
 export type InstitutionType =
-  | "bank"
-  | "brokerage"
-  | "insurer"
-  | "lender"
-  | "custom";
+  | "Bank"
+  | "Brokerage"
+  | "Insurer"
+  | "Lender"
+  | "Custom";
 
 /** Stores a registered bank, brokerage, or other institution. */
 export interface Institution {
@@ -41,16 +43,16 @@ export interface Institution {
   createdAt: string;
 }
 
-/** Identifies the kind of account held at an institution. */
-export type AccountType =
-  | "chequing"
-  | "savings"
-  | "registered"
-  | "gic"
-  | "cash"
-  | "investment"
-  | "liability"
-  | "custom";
+/** Identifies the registered account type used by an account type record. */
+export type AccountTypeCode =
+  | "RRSP"
+  | "TFSA"
+  | "FHSA"
+  | "Margin"
+  | "Other";
+
+/** Identifies the kind of investment value recorded in an account. */
+export type InvestmentType = "Cash" | "Stock" | "GIC" | "Bond" | "Options";
 
 /** Stores one participant's ownership share in an account. */
 export interface AccountOwner {
@@ -58,14 +60,29 @@ export interface AccountOwner {
   ownershipPercentage: number;
 }
 
-/** Stores an account and the institution that owns it. */
+/** Stores a named account type such as a household RRSP. */
+export interface AccountTypeRecord {
+  id: string;
+  name: string;
+  accountType: AccountTypeCode;
+  createdAt: string;
+}
+
+/** Stores an investment position and its currency under an account type. */
 export interface Account {
   id: string;
-  institutionId: string;
-  name: string;
-  type: AccountType;
+  accountTypeId: string;
+  investmentType: InvestmentType;
   currency: string;
   owners: AccountOwner[];
+  createdAt: string;
+}
+
+/** Connects an account type to one institution. */
+export interface AccountConnection {
+  id: string;
+  accountId: string;
+  institutionId: string;
   createdAt: string;
 }
 
@@ -75,10 +92,13 @@ export interface WorkspaceFiles {
   workspace: Workspace;
   participants: Participant[];
   institutions: Institution[];
+  accountTypes: AccountTypeRecord[];
   accounts: Account[];
+  accountConnections: AccountConnection[];
   securities: unknown[];
   holdings: unknown[];
   policies: unknown[];
+  snapshots: SavedSnapshot[];
 }
 
 /** Contains the values entered during workspace setup. */
@@ -93,11 +113,22 @@ export interface CreateInstitutionInput {
   type: InstitutionType;
 }
 
-/** Contains the values needed to register an account. */
-export interface CreateAccountInput {
-  institutionId: string;
+/** Contains the values needed to register an account type. */
+export interface CreateAccountTypeInput {
   name: string;
-  type: AccountType;
+  accountType: AccountTypeCode;
+}
+
+/** Contains the values needed to register an account under an account type. */
+export interface CreateAccountInput {
+  accountTypeId: string;
+  investmentType: InvestmentType;
   currency: string;
   participantIds: string[];
+}
+
+/** Contains the IDs needed to connect an account type to an institution. */
+export interface CreateAccountConnectionInput {
+  accountId: string;
+  institutionId: string;
 }

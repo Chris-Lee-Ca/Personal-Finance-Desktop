@@ -30,9 +30,12 @@ export function createEmptyWorkspace(
     },
     participants: [],
     institutions: [],
+    accountTypes: [],
     accounts: [],
+    accountConnections: [],
     securities: [],
     holdings: [],
     policies: [],
+    snapshots: [],
   };
 }

@@ -80,7 +80,7 @@ export function updateInstitution(
   };
 }
 
-/** Removes an institution only when no account still references it. */
+/** Removes an institution only when no account connection still references it. */
 export function removeInstitution(
   files: WorkspaceFiles,
   institutionId: string,
@@ -89,8 +89,12 @@ export function removeInstitution(
     throw new Error("Institution was not found.");
   }
 
-  if (files.accounts.some((account) => account.institutionId === institutionId)) {
-    throw new Error("Remove the institution's accounts before deleting it.");
+  if (
+    files.accountConnections.some(
+      (connection) => connection.institutionId === institutionId,
+    )
+  ) {
+    throw new Error("Remove the institution's account connections first.");
   }
 
   return {

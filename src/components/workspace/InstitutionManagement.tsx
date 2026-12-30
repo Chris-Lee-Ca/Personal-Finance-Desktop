@@ -36,7 +36,7 @@ function InstitutionEditor({
 }: InstitutionEditorProps) {
   const [name, setName] = useState(institution?.name ?? "");
   const [type, setType] = useState<CreateInstitutionInput["type"]>(
-    institution?.type ?? "bank",
+    institution?.type ?? "Bank",
   );
 
   return (

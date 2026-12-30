@@ -9,10 +9,13 @@ const JSON_FILES = {
   workspace: "workspace.json",
   participants: "participants.json",
   institutions: "institutions.json",
+  accountTypes: "account-types.json",
   accounts: "accounts.json",
+  accountConnections: "account-connections.json",
   securities: "securities.json",
   holdings: "holdings.json",
   policies: "policies.json",
+  snapshots: "snapshots.json",
 } as const;
 
 /** Returns the standard directory path for a named workspace. */
@@ -64,10 +67,24 @@ export async function saveWorkspace(
 /** Reads and validates every JSON document in an existing workspace. */
 export async function openWorkspace(directory: string): Promise<WorkspaceFiles> {
   const entries = await Promise.all(
-    Object.entries(JSON_FILES).map(async ([key, fileName]) => [
-      key,
-      JSON.parse(await readFile(join(directory, fileName), "utf8")) as unknown,
-    ]),
+    Object.entries(JSON_FILES).map(async ([key, fileName]) => {
+      try {
+        return [
+          key,
+          JSON.parse(await readFile(join(directory, fileName), "utf8")) as unknown,
+        ];
+      } catch (error) {
+        if (
+          (key === "snapshots" ||
+            key === "accountTypes" ||
+            key === "accountConnections") &&
+          (error as NodeJS.ErrnoException).code === "ENOENT"
+        ) {
+          return [key, []];
+        }
+        throw error;
+      }
+    }),
   );
   const files = Object.fromEntries(entries) as Partial<WorkspaceFiles>;
 
