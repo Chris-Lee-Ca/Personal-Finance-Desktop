@@ -139,11 +139,8 @@ export function CrudTable<RecordType extends { id: string }, FormType>({
 
   return (
     <Stack spacing={2}>
-      <Stack alignItems="center" direction="row" justifyContent="space-between">
-        <Typography component="h2" variant="h5">
-          {title}
-        </Typography>
-        <Stack direction="row" spacing={1}>
+      <Stack spacing={1}>
+        <Stack direction="row" justifyContent="flex-start" spacing={1}>
           <Button
             disabled={selectedIds.length !== 1}
             onClick={openEditEditor}

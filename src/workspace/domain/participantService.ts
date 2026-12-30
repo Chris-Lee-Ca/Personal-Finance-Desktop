@@ -43,6 +43,20 @@ export function removeParticipant(
   files: WorkspaceFiles,
   participantId: string,
 ): WorkspaceFiles {
+  if (!files.participants.some((participant) => participant.id === participantId)) {
+    throw new Error("Participant was not found.");
+  }
+
+  if (
+    files.accounts.some((account) =>
+      account.owners.some((owner) => owner.participantId === participantId),
+    )
+  ) {
+    throw new Error(
+      "Remove this participant from their accounts before deleting them.",
+    );
+  }
+
   return {
     ...files,
     participants: files.participants.filter(

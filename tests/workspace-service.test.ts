@@ -112,6 +112,35 @@ test("requires an institution before creating an account", () => {
   assert.equal(withAccount.accounts[0]?.owners[0]?.ownershipPercentage, 100);
 });
 
+test("does not remove a participant who owns an account", () => {
+  const workspace = createWorkspace({
+    name: "Lee Household",
+    baseCurrency: "CAD",
+  });
+  const withParticipant = addParticipant(workspace, "Chris Lee", "participant-1");
+  const withInstitution = addInstitution(
+    withParticipant,
+    { name: "Example Bank", type: "bank" },
+    "institution-1",
+  );
+  const withAccount = addAccount(
+    withInstitution,
+    {
+      institutionId: "institution-1",
+      name: "Savings",
+      type: "savings",
+      currency: "CAD",
+      participantIds: ["participant-1"],
+    },
+    "account-1",
+  );
+
+  assert.throws(
+    () => removeParticipant(withAccount, "participant-1"),
+    /Remove this participant from their accounts/,
+  );
+});
+
 test("rejects duplicate institution names", () => {
   const workspace = createWorkspace({
     name: "Lee Household",
