@@ -1,0 +1,19 @@
+[package]
+name = "personal-finance-desktop"
+version = "0.1.0"
+description = "Personal and household finance desktop application"
+authors = ["Personal Finance"]
+edition = "2021"
+
+[lib]
+name = "personal_finance_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
