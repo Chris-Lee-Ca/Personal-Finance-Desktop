@@ -11,13 +11,13 @@ import {
   addAccountConnection,
   removeAccountConnection,
   updateAccountConnection,
-} from "../../workspace/index.js";
+} from "../../workspace/index.ts";
 import type {
   AccountConnection,
   CreateAccountConnectionInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
-import { CrudTable } from "../CrudTable.js";
+} from "../../types/workspace.ts";
+import { CrudTable } from "../CrudTable.tsx";
 
 /** Describes the account connection editor inputs. */
 interface AccountConnectionEditorProps {

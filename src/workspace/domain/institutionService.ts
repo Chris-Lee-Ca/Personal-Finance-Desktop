@@ -2,7 +2,7 @@ import type {
   CreateInstitutionInput,
   Institution,
   WorkspaceFiles,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 /** Registers an institution with a unique name. */
 export function addInstitution(

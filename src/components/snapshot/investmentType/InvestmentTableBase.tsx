@@ -13,10 +13,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
-import { DeleteActionIcon } from "../../icons/CrudActionIcons.js";
-import type { InvestmentTableField, InvestmentTableProps } from "./types.js";
-import type { SnapshotEntry } from "../../../types/snapshot.js";
-import type { SnapshotViewMode } from "../snapshotView.js";
+import { DeleteActionIcon } from "../../icons/CrudActionIcons.tsx";
+import type { InvestmentTableField, InvestmentTableProps } from "./types.ts";
+import type { SnapshotEntry } from "../../../types/snapshot.ts";
+import type { SnapshotViewMode } from "../snapshotView.ts";
 
 /** Adds the fields and title needed to render one investment-specific table. */
 interface InvestmentTableBaseProps extends InvestmentTableProps {

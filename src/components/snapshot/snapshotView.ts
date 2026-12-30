@@ -1,4 +1,4 @@
-import type { InvestmentType } from "../../types/workspace.js";
+import type { InvestmentType } from "../../types/workspace.ts";
 
 /** Identifies the two ways users can organize snapshot values. */
 export type SnapshotViewMode = "participant" | "accountType";

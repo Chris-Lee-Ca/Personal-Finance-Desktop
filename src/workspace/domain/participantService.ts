@@ -1,7 +1,7 @@
 import type {
   Participant,
   WorkspaceFiles,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 /** Adds a uniquely named household participant to a workspace. */
 export function addParticipant(

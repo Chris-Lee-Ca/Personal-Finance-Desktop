@@ -8,18 +8,18 @@ import Stack from "@mui/material/Stack";
 import TableCell from "@mui/material/TableCell";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { ACCOUNT_TYPES } from "../../constants/accounts.js";
+import { ACCOUNT_TYPES } from "../../constants/accounts.ts";
 import {
   addAccountType,
   removeAccountType,
   updateAccountType,
-} from "../../workspace/index.js";
+} from "../../workspace/index.ts";
 import type {
   AccountTypeRecord,
   CreateAccountTypeInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
-import { CrudTable } from "../CrudTable.js";
+} from "../../types/workspace.ts";
+import { CrudTable } from "../CrudTable.tsx";
 
 /** Describes the account type editor inputs. */
 interface AccountTypeEditorProps {

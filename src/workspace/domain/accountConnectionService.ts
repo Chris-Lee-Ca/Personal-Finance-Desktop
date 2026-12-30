@@ -2,7 +2,7 @@ import type {
   AccountConnection,
   CreateAccountConnectionInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 /** Validates the account and institution IDs used by a connection. */
 function validateConnectionInput(

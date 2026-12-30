@@ -8,9 +8,9 @@ import {
   addParticipant,
   removeParticipant,
   updateParticipant,
-} from "../../workspace/index.js";
-import type { Participant, WorkspaceFiles } from "../../types/workspace.js";
-import { CrudTable } from "../CrudTable.js";
+} from "../../workspace/index.ts";
+import type { Participant, WorkspaceFiles } from "../../types/workspace.ts";
+import { CrudTable } from "../CrudTable.tsx";
 
 /** Describes the values and callbacks used by the participant editor. */
 interface ParticipantEditorProps {

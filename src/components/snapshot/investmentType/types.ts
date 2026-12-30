@@ -1,12 +1,12 @@
 import type {
   SnapshotEntry,
   SnapshotEntryField,
-} from "../../../types/snapshot.js";
+} from "../../../types/snapshot.ts";
 import type {
   InvestmentType,
   WorkspaceFiles,
-} from "../../../types/workspace.js";
-import type { SnapshotViewMode } from "../snapshotView.js";
+} from "../../../types/workspace.ts";
+import type { SnapshotViewMode } from "../snapshotView.ts";
 
 /** Lists the editable fields supported by an investment table. */
 export type InvestmentTableField =

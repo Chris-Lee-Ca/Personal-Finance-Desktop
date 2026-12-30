@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { AccountManagement } from "../workspace/AccountManagement.js";
-import { InstitutionManagement } from "../workspace/InstitutionManagement.js";
-import { ParticipantForm } from "../workspace/ParticipantForm.js";
-import { WorkspaceForm } from "../workspace/WorkspaceForm.js";
-import type { SetupStep } from "../../types/setup.js";
+import { AccountManagement } from "../workspace/AccountManagement.tsx";
+import { InstitutionManagement } from "../workspace/InstitutionManagement.tsx";
+import { ParticipantForm } from "../workspace/ParticipantForm.tsx";
+import { WorkspaceForm } from "../workspace/WorkspaceForm.tsx";
+import type { SetupStep } from "../../types/setup.ts";
 import type {
   CreateWorkspaceInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
-import { createWorkspace } from "../../workspace/index.js";
-import { SetupCard, SetupPage } from "../Layout.js";
-import { SetupNavigation } from "./SetupNavigation.js";
+} from "../../types/workspace.ts";
+import { createWorkspace } from "../../workspace/index.ts";
+import { SetupCard, SetupPage } from "../Layout.tsx";
+import { SetupNavigation } from "./SetupNavigation.tsx";
 
 /** Describes the callback used when setup has been fully completed. */
 interface WorkspaceSetupFlowProps {

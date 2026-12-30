@@ -8,18 +8,18 @@ import Stack from "@mui/material/Stack";
 import TableCell from "@mui/material/TableCell";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { INSTITUTION_TYPES } from "../../constants/accounts.js";
+import { INSTITUTION_TYPES } from "../../constants/accounts.ts";
 import {
   addInstitution,
   removeInstitution,
   updateInstitution,
-} from "../../workspace/index.js";
+} from "../../workspace/index.ts";
 import type {
   CreateInstitutionInput,
   Institution,
   WorkspaceFiles,
-} from "../../types/workspace.js";
-import { CrudTable } from "../CrudTable.js";
+} from "../../types/workspace.ts";
+import { CrudTable } from "../CrudTable.tsx";
 
 /** Describes the values and callbacks used by the institution editor. */
 interface InstitutionEditorProps {

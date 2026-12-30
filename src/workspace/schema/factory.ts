@@ -1,8 +1,8 @@
-import { CURRENT_SCHEMA_VERSION } from "../../constants/workspace.js";
+import { CURRENT_SCHEMA_VERSION } from "../../constants/workspace.ts";
 import type {
   WorkspaceFiles,
   WorkspaceManifest,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 /** Builds the empty JSON document set used for a new workspace. */
 export function createEmptyWorkspace(

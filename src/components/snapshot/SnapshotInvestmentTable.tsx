@@ -1,12 +1,12 @@
-import type { InvestmentType } from "../../types/workspace.js";
+import type { InvestmentType } from "../../types/workspace.ts";
 import {
   BondTable,
   CashTable,
   GicTable,
   OptionsTable,
   StockTable,
-} from "./investmentType/index.js";
-import type { InvestmentTableProps } from "./investmentType/types.js";
+} from "./investmentType/index.ts";
+import type { InvestmentTableProps } from "./investmentType/types.ts";
 
 /** Chooses the dedicated table component for the selected investment type. */
 export function SnapshotInvestmentTable({

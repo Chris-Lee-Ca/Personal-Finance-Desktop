@@ -14,19 +14,19 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { INVESTMENT_TYPES } from "../../constants/accounts.js";
+import { INVESTMENT_TYPES } from "../../constants/accounts.ts";
 import type {
   SnapshotEntry,
   SnapshotEntryField,
-} from "../../types/snapshot.js";
+} from "../../types/snapshot.ts";
 import type {
   InvestmentType,
   WorkspaceFiles,
-} from "../../types/workspace.js";
-import { AddActionIcon } from "../icons/CrudActionIcons.js";
-import { SnapshotInvestmentTable } from "./SnapshotInvestmentTable.js";
-import { createInvestmentEntry } from "./investmentType/entryFactory.js";
-import type { SnapshotViewMode } from "./snapshotView.js";
+} from "../../types/workspace.ts";
+import { AddActionIcon } from "../icons/CrudActionIcons.tsx";
+import { SnapshotInvestmentTable } from "./SnapshotInvestmentTable.tsx";
+import { createInvestmentEntry } from "./investmentType/entryFactory.ts";
+import type { SnapshotViewMode } from "./snapshotView.ts";
 
 /** Describes the workspace data and persistence callback used by this page. */
 interface SnapshotUpdatePageProps {

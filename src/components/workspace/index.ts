@@ -1,7 +1,7 @@
-export { AccountManagement } from "./AccountManagement.js";
-export { AccountConnectionManagement } from "./AccountConnectionManagement.js";
-export { AccountTypeManagement } from "./AccountTypeManagement.js";
-export { InvestmentAccountManagement } from "./InvestmentAccountManagement.js";
-export { InstitutionManagement } from "./InstitutionManagement.js";
-export { ParticipantForm } from "./ParticipantForm.js";
-export { WorkspaceForm } from "./WorkspaceForm.js";
+export { AccountManagement } from "./AccountManagement.tsx";
+export { AccountConnectionManagement } from "./AccountConnectionManagement.tsx";
+export { AccountTypeManagement } from "./AccountTypeManagement.tsx";
+export { InvestmentAccountManagement } from "./InvestmentAccountManagement.tsx";
+export { InstitutionManagement } from "./InstitutionManagement.tsx";
+export { ParticipantForm } from "./ParticipantForm.tsx";
+export { WorkspaceForm } from "./WorkspaceForm.tsx";

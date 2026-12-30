@@ -1,8 +1,8 @@
 import type {
   CreateWorkspaceInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
-import { createEmptyWorkspace } from "../schema/factory.js";
+} from "../../types/workspace.ts";
+import { createEmptyWorkspace } from "../schema/factory.ts";
 
 /** Creates a validated Personal/Household workspace in memory. */
 export function createWorkspace(

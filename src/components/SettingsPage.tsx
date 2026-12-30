@@ -4,11 +4,11 @@ import Snackbar from "@mui/material/Snackbar";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
-import type { SettingsTab } from "../types/setup.js";
-import type { WorkspaceFiles } from "../types/workspace.js";
-import { SetupCard } from "./Layout.js";
-import { ParticipantForm } from "./workspace/ParticipantForm.js";
-import { WorkspaceForm } from "./workspace/WorkspaceForm.js";
+import type { SettingsTab } from "../types/setup.ts";
+import type { WorkspaceFiles } from "../types/workspace.ts";
+import { SetupCard } from "./Layout.tsx";
+import { ParticipantForm } from "./workspace/ParticipantForm.tsx";
+import { WorkspaceForm } from "./workspace/WorkspaceForm.tsx";
 
 /** Describes the workspace data callback used by Settings. */
 interface SettingsPageProps {

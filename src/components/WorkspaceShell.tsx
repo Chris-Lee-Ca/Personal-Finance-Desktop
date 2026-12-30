@@ -4,13 +4,13 @@ import Divider from "@mui/material/Divider";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import type { WorkspacePage } from "../types/setup.js";
-import type { WorkspaceFiles } from "../types/workspace.js";
-import { AccountManagement } from "./workspace/AccountManagement.js";
-import { InstitutionManagement } from "./workspace/InstitutionManagement.js";
-import { SettingsPage } from "./SettingsPage.js";
-import { SetupCard } from "./Layout.js";
-import { SnapshotUpdatePage } from "./snapshot/index.js";
+import type { WorkspacePage } from "../types/setup.ts";
+import type { WorkspaceFiles } from "../types/workspace.ts";
+import { AccountManagement } from "./workspace/AccountManagement.tsx";
+import { InstitutionManagement } from "./workspace/InstitutionManagement.tsx";
+import { SettingsPage } from "./SettingsPage.tsx";
+import { SetupCard } from "./Layout.tsx";
+import { SnapshotUpdatePage } from "./snapshot/index.ts";
 
 /** Describes the workspace shell state and navigation callbacks. */
 interface WorkspaceShellProps {

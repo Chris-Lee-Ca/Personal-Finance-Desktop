@@ -1,10 +1,10 @@
 export {
   loadStoredWorkspace,
   saveStoredWorkspace,
-} from "./browserStore.js";
+} from "./browserStore.ts";
 export {
   createWorkspace,
   openWorkspace,
   saveWorkspace,
   workspaceDirectory,
-} from "./jsonRepository.js";
+} from "./jsonRepository.ts";

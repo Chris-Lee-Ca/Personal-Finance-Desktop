@@ -1,4 +1,4 @@
-import type { SavedSnapshot } from "./snapshot.js";
+import type { SavedSnapshot } from "./snapshot.ts";
 
 /** Identifies the kind of workspace the application supports. */
 export type WorkspaceProfile = "personal-household";

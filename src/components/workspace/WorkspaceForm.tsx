@@ -7,10 +7,10 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { data as currencyData } from "currency-codes";
-import { CURRENCY_FLAGS } from "../../constants/currencies.js";
-import { ProductEyebrow, SetupForm } from "../Layout.js";
-import type { CurrencyOption } from "../../types/currency.js";
-import type { CreateWorkspaceInput } from "../../types/workspace.js";
+import { CURRENCY_FLAGS } from "../../constants/currencies.ts";
+import { ProductEyebrow, SetupForm } from "../Layout.tsx";
+import type { CurrencyOption } from "../../types/currency.ts";
+import type { CreateWorkspaceInput } from "../../types/workspace.ts";
 
 /** Describes the values and callback used by the workspace setup form. */
 interface WorkspaceFormProps {

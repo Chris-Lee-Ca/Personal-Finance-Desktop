@@ -5,11 +5,11 @@ import type {
   OptionsSnapshotEntry,
   SnapshotEntry,
   StockSnapshotEntry,
-} from "../../../types/snapshot.js";
+} from "../../../types/snapshot.ts";
 import type {
   InvestmentType,
   WorkspaceFiles,
-} from "../../../types/workspace.js";
+} from "../../../types/workspace.ts";
 
 /** Resolves the connection and currency shared by a new investment entry. */
 function resolveEntryContext(workspace: WorkspaceFiles, participantId: string) {

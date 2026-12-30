@@ -2,7 +2,7 @@ import type {
   Account,
   CreateAccountInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 /** Validates the investment details shared by account create and update. */
 function validateAccountInput(

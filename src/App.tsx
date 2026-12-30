@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { WorkspaceSetupFlow } from "./components/setup/index.js";
-import { WorkspaceShell } from "./components/WorkspaceShell.js";
-import type { WorkspacePage } from "./types/setup.js";
-import type { WorkspaceFiles } from "./types/workspace.js";
+import { WorkspaceSetupFlow } from "./components/setup/index.ts";
+import { WorkspaceShell } from "./components/WorkspaceShell.tsx";
+import type { WorkspacePage } from "./types/setup.ts";
+import type { WorkspaceFiles } from "./types/workspace.ts";
 import {
   loadStoredWorkspace,
   saveStoredWorkspace,
-} from "./workspace/persistence/browserStore.js";
+} from "./workspace/persistence/browserStore.ts";
 
 /** Coordinates routing between first-run setup and the main workspace screen. */
 export function App() {

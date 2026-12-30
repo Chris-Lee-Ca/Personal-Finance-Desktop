@@ -1,1 +1,1 @@
-export { SnapshotUpdatePage } from "./SnapshotUpdatePage.js";
+export { SnapshotUpdatePage } from "./SnapshotUpdatePage.tsx";

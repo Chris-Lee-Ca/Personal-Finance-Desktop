@@ -1,1 +1,1 @@
-export { WorkspaceSetupFlow } from "./WorkspaceSetupFlow.js";
+export { WorkspaceSetupFlow } from "./WorkspaceSetupFlow.tsx";

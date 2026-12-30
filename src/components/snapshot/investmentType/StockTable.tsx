@@ -1,5 +1,5 @@
-import { InvestmentTableBase } from "./InvestmentTableBase.js";
-import type { InvestmentTableProps } from "./types.js";
+import { InvestmentTableBase } from "./InvestmentTableBase.tsx";
+import type { InvestmentTableProps } from "./types.ts";
 
 /** Renders stock entries with security, units, price, currency, and notes. */
 export function StockTable(props: InvestmentTableProps) {

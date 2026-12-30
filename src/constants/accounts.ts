@@ -2,7 +2,7 @@ import type {
   AccountTypeCode,
   InstitutionType,
   InvestmentType,
-} from "../types/workspace.js";
+} from "../types/workspace.ts";
 
 /** Provides the institution types available during registration. */
 export const INSTITUTION_TYPES: Array<{

@@ -1,22 +1,22 @@
-export { addAccount, removeAccount, updateAccount } from "./accountService.js";
+export { addAccount, removeAccount, updateAccount } from "./accountService.ts";
 export {
   addAccountType,
   removeAccountType,
   updateAccountType,
-} from "./accountTypeService.js";
+} from "./accountTypeService.ts";
 export {
   addAccountConnection,
   removeAccountConnection,
   updateAccountConnection,
-} from "./accountConnectionService.js";
+} from "./accountConnectionService.ts";
 export {
   addInstitution,
   removeInstitution,
   updateInstitution,
-} from "./institutionService.js";
+} from "./institutionService.ts";
 export {
   addParticipant,
   removeParticipant,
   updateParticipant,
-} from "./participantService.js";
-export { createWorkspace } from "./workspaceService.js";
+} from "./participantService.ts";
+export { createWorkspace } from "./workspaceService.ts";

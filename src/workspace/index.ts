@@ -15,4 +15,4 @@ export {
   updateAccountType,
   updateInstitution,
   updateParticipant,
-} from "./domain/index.js";
+} from "./domain/index.ts";

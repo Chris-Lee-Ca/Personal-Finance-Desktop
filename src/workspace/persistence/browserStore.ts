@@ -1,12 +1,12 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { SnapshotEntry } from "../../types/snapshot.js";
+import type { SnapshotEntry } from "../../types/snapshot.ts";
 import type {
   Account,
   AccountConnection,
   AccountOwner,
   AccountTypeRecord,
   WorkspaceFiles,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 declare global {
   interface Window {

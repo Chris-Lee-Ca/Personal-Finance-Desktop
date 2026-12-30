@@ -22,7 +22,7 @@ import {
   AddActionIcon,
   DeleteActionIcon,
   EditActionIcon,
-} from "./icons/CrudActionIcons.js";
+} from "./icons/CrudActionIcons.tsx";
 
 /** Describes the reusable table and dialog behavior for editable records. */
 interface CrudTableProps<RecordType extends { id: string }, FormType> {

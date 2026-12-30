@@ -1,1 +1,1 @@
-export { createEmptyWorkspace } from "./factory.js";
+export { createEmptyWorkspace } from "./factory.ts";

@@ -1,4 +1,4 @@
-import type { InvestmentType } from "./workspace.js";
+import type { InvestmentType } from "./workspace.ts";
 
 /** Stores the fields shared by every snapshot investment entry. */
 interface SnapshotEntryBase {

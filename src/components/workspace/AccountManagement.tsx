@@ -1,8 +1,8 @@
 import Stack from "@mui/material/Stack";
-import type { WorkspaceFiles } from "../../types/workspace.js";
-import { AccountConnectionManagement } from "./AccountConnectionManagement.js";
-import { AccountTypeManagement } from "./AccountTypeManagement.js";
-import { InvestmentAccountManagement } from "./InvestmentAccountManagement.js";
+import type { WorkspaceFiles } from "../../types/workspace.ts";
+import { AccountConnectionManagement } from "./AccountConnectionManagement.tsx";
+import { AccountTypeManagement } from "./AccountTypeManagement.tsx";
+import { InvestmentAccountManagement } from "./InvestmentAccountManagement.tsx";
 
 /** Describes the account management page inputs. */
 interface AccountManagementProps {

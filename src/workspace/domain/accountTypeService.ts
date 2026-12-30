@@ -2,7 +2,7 @@ import type {
   AccountTypeRecord,
   CreateAccountTypeInput,
   WorkspaceFiles,
-} from "../../types/workspace.js";
+} from "../../types/workspace.ts";
 
 /** Validates the name and household owners for an account type. */
 function validateAccountTypeInput(

@@ -1,6 +1,6 @@
-export { BondTable } from "./BondTable.js";
-export { CashTable } from "./CashTable.js";
-export { GicTable } from "./GicTable.js";
-export { OptionsTable } from "./OptionsTable.js";
-export { StockTable } from "./StockTable.js";
-export { createInvestmentEntry } from "./entryFactory.js";
+export { BondTable } from "./BondTable.tsx";
+export { CashTable } from "./CashTable.tsx";
+export { GicTable } from "./GicTable.tsx";
+export { OptionsTable } from "./OptionsTable.tsx";
+export { StockTable } from "./StockTable.tsx";
+export { createInvestmentEntry } from "./entryFactory.ts";
