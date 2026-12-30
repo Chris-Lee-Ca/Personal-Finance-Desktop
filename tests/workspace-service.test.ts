@@ -6,7 +6,7 @@ import {
   addParticipant,
   createWorkspace,
   removeParticipant,
-} from "../src/workspace/service.ts";
+} from "../src/workspace/index.ts";
 
 test("creates a normalized Personal/Household workspace", () => {
   const workspace = createWorkspace({

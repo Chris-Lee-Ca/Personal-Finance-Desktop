@@ -6,7 +6,8 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { WorkspacePage } from "../types/setup.js";
 import type { WorkspaceFiles } from "../types/workspace.js";
-import { InstitutionManagementForm } from "./workspace/InstitutionManagementForm.js";
+import { AccountManagement } from "./workspace/AccountManagement.js";
+import { InstitutionManagement } from "./workspace/InstitutionManagement.js";
 import { SettingsPage } from "./SettingsPage.js";
 import { SetupCard } from "./Layout.js";
 
@@ -67,12 +68,19 @@ export function WorkspaceShell({
       <Box component="main" sx={{ bgcolor: "grey.100", flex: 1, p: 4 }}>
         {activePage === "institutions" || activePage === "accounts" ? (
           <SetupCard sx={{ maxWidth: 720 }}>
-            <InstitutionManagementForm
-              workspace={workspace}
-              error={null}
-              mode={activePage}
-              onChange={onChange}
-            />
+            {activePage === "institutions" ? (
+              <InstitutionManagement
+                workspace={workspace}
+                error={null}
+                onChange={onChange}
+              />
+            ) : (
+              <AccountManagement
+                workspace={workspace}
+                error={null}
+                onChange={onChange}
+              />
+            )}
           </SetupCard>
         ) : activePage === "settings" ? (
           <SettingsPage workspace={workspace} onChange={onChange} />

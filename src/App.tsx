@@ -6,7 +6,7 @@ import type { WorkspaceFiles } from "./types/workspace.js";
 import {
   loadStoredWorkspace,
   saveStoredWorkspace,
-} from "./workspace/browserStore.js";
+} from "./workspace/persistence/browserStore.js";
 
 /** Coordinates routing between first-run setup and the main workspace screen. */
 export function App() {
@@ -18,17 +18,21 @@ export function App() {
 
   /** Loads the saved workspace and redirects to its appropriate route. */
   useEffect(() => {
-    const storedWorkspace = loadStoredWorkspace();
-    const expectedPath = storedWorkspace
-      ? `/workspace/${storedWorkspace.workspace.id}`
-      : "/setup";
+    async function initializeApplication() {
+      const storedWorkspace = await loadStoredWorkspace();
+      const expectedPath = storedWorkspace
+        ? `/workspace/${storedWorkspace.workspace.id}`
+        : "/setup";
 
-    setWorkspace(storedWorkspace);
-    if (window.location.pathname !== expectedPath) {
-      window.history.replaceState({}, "", expectedPath);
-      setCurrentPath(expectedPath);
+      setWorkspace(storedWorkspace);
+      if (window.location.pathname !== expectedPath) {
+        window.history.replaceState({}, "", expectedPath);
+        setCurrentPath(expectedPath);
+      }
+      setIsLoading(false);
     }
-    setIsLoading(false);
+
+    void initializeApplication();
 
     /** Keeps the app screen synchronized with browser back/forward navigation. */
     function handlePopState() {
@@ -40,8 +44,8 @@ export function App() {
   }, []);
 
   /** Persists setup and navigates to the completed workspace route. */
-  function handleSetupComplete(nextWorkspace: WorkspaceFiles) {
-    saveStoredWorkspace(nextWorkspace);
+  async function handleSetupComplete(nextWorkspace: WorkspaceFiles) {
+    await saveStoredWorkspace(nextWorkspace);
     setWorkspace(nextWorkspace);
     const workspacePath = `/workspace/${nextWorkspace.workspace.id}`;
     window.history.pushState({}, "", workspacePath);
@@ -49,9 +53,9 @@ export function App() {
   }
 
   /** Persists edits made inside the main workspace. */
-  function handleWorkspaceChange(nextWorkspace: WorkspaceFiles) {
+  async function handleWorkspaceChange(nextWorkspace: WorkspaceFiles) {
     setWorkspace(nextWorkspace);
-    saveStoredWorkspace(nextWorkspace);
+    await saveStoredWorkspace(nextWorkspace);
   }
 
   if (isLoading) {

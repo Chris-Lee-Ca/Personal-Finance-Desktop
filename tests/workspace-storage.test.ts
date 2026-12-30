@@ -3,13 +3,13 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { createEmptyWorkspace } from "../src/workspace/schema.ts";
+import { createEmptyWorkspace } from "../src/workspace/schema/factory.ts";
 import {
   createWorkspace as createWorkspaceOnDisk,
   openWorkspace,
   saveWorkspace,
   workspaceDirectory,
-} from "../src/workspace/storage.ts";
+} from "../src/workspace/persistence/jsonRepository.ts";
 
 test("creates and reopens the versioned workspace file set", async () => {
   const parent = await mkdtemp(join(tmpdir(), "personal-finance-"));

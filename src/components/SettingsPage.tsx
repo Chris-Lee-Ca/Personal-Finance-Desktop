@@ -1,4 +1,6 @@
 import { useState, type ReactNode, type SyntheticEvent } from "react";
+import Alert from "@mui/material/Alert";
+import Snackbar from "@mui/material/Snackbar";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
@@ -18,6 +20,7 @@ interface SettingsPageProps {
 export function SettingsPage({ workspace, onChange }: SettingsPageProps) {
   const [tab, setTab] = useState<SettingsTab>("general");
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   /** Changes the selected Settings tab. */
   function handleTabChange(_event: SyntheticEvent, nextTab: SettingsTab) {
@@ -52,6 +55,7 @@ export function SettingsPage({ workspace, onChange }: SettingsPageProps) {
                 },
               });
               setError(null);
+              setSuccessMessage("Workspace details updated successfully.");
             }}
             submitLabel="Update"
           />
@@ -85,6 +89,19 @@ export function SettingsPage({ workspace, onChange }: SettingsPageProps) {
         <Tab label="Participants" value="participants" />
       </Tabs>
       {renderSettingsContent()}
+      <Snackbar
+        autoHideDuration={4000}
+        onClose={() => setSuccessMessage(null)}
+        open={Boolean(successMessage)}
+      >
+        <Alert
+          onClose={() => setSuccessMessage(null)}
+          severity="success"
+          variant="filled"
+        >
+          {successMessage}
+        </Alert>
+      </Snackbar>
     </SetupCard>
   );
 }

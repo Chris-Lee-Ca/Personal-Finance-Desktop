@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { InstitutionManagementForm } from "../workspace/InstitutionManagementForm.js";
+import { AccountManagement } from "../workspace/AccountManagement.js";
+import { InstitutionManagement } from "../workspace/InstitutionManagement.js";
 import { ParticipantForm } from "../workspace/ParticipantForm.js";
 import { WorkspaceForm } from "../workspace/WorkspaceForm.js";
 import type { SetupStep } from "../../types/setup.js";
@@ -7,7 +8,7 @@ import type {
   CreateWorkspaceInput,
   WorkspaceFiles,
 } from "../../types/workspace.js";
-import { createWorkspace } from "../../workspace/service.js";
+import { createWorkspace } from "../../workspace/index.js";
 import { SetupCard, SetupPage } from "../Layout.js";
 import { SetupNavigation } from "./SetupNavigation.js";
 
@@ -136,10 +137,9 @@ export function WorkspaceSetupFlow({
     return (
       <SetupPage>
         <SetupCard>
-          <InstitutionManagementForm
+          <InstitutionManagement
             workspace={workspace}
             error={error}
-            mode="institutions"
             onChange={handleWorkspaceChange}
           />
           <SetupNavigation
@@ -158,10 +158,9 @@ export function WorkspaceSetupFlow({
     return (
       <SetupPage>
         <SetupCard>
-          <InstitutionManagementForm
+          <AccountManagement
             workspace={workspace}
             error={error}
-            mode="accounts"
             onChange={handleWorkspaceChange}
           />
           <SetupNavigation

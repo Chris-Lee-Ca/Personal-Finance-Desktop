@@ -14,6 +14,7 @@ src-tauri/target/
 
 # Local Personal Finance workspace data
 *.pfinance/
+.workspace-data/
 
 # Logs and temporary files
 *.log

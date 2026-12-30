@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent } from "react";
 import Autocomplete from "@mui/material/Autocomplete";
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
@@ -112,9 +113,9 @@ export function WorkspaceForm({
         )}
       </SetupForm>
       {error && (
-        <Typography color="error" role="alert" sx={{ mt: 2 }} variant="body2">
+        <Alert severity="error" sx={{ mt: 2 }}>
           {error}
-        </Typography>
+        </Alert>
       )}
     </>
   );

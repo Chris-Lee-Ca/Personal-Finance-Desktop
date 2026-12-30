@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { mkdir, open, readFile, rename } from "node:fs/promises";
-import { CURRENT_SCHEMA_VERSION, WORKSPACE_DIRECTORY_SUFFIX } from "../constants/workspace.js";
-import type { WorkspaceFiles } from "../types/workspace.js";
+import { CURRENT_SCHEMA_VERSION, WORKSPACE_DIRECTORY_SUFFIX } from "../../constants/workspace.js";
+import type { WorkspaceFiles } from "../../types/workspace.js";
 
 /** Maps each workspace document to its on-disk JSON filename. */
 const JSON_FILES = {
